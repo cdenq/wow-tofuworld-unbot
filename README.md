@@ -24,7 +24,7 @@ This fork (`cdenq/wow-tofuworld-unbot`, branch `tofu`) adds an 11th button group
 | Sync Quests | `qsync` | party chat |
 | Dailies On/Off | `dailies` | whisper to the targeted death knight bot |
 
-Party chat reaches only your own subgroup in a raid. The Tofu group button has its own keybind (Key Bindings, UnBot Controller Bar, Bot Command ActionButton 11). Install: replace the `UnBot` folder in `Interface/AddOns` with this repo's `UnBot` folder; `YssBossLoot` is unchanged.
+Closing the bar (its close button, or `/unbot` while it is open) is remembered per character: the bar stays hidden at later logins until you type `/unbot` again (saved variable `UnBotCharConfig`). Party chat reaches only your own subgroup in a raid. The Tofu group button has its own keybind (Key Bindings, UnBot Controller Bar, Bot Command ActionButton 11). Install: replace the `UnBot` folder in `Interface/AddOns` with this repo's `UnBot` folder; `YssBossLoot` is unchanged.
 
 ## Installation
 

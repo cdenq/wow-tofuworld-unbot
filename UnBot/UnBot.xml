@@ -19,6 +19,9 @@
 						UnBotCloseAll();
 					else
 						UnBotFrame:Show();
+						if (type(UnBotCharConfig) == "table") then
+							UnBotCharConfig.hidden = nil;
+						end
 					end
 				end
 				SLASH_UNBOTCOM1 = "/unbotcom";
@@ -46,6 +49,12 @@
 					InitializeUnBotFrame();
 					UnBotLogInfo = {};
 					self.DelayInitTime = GetTime() + 3;
+					if (type(UnBotCharConfig) ~= "table") then
+						UnBotCharConfig = {};
+					end
+					if (UnBotCharConfig.hidden) then
+						self:Hide();
+					end
 				elseif (event == "UPDATE_BINDINGS") then
 					UnBotUpdateHotkeys();
 				elseif (event == "CHAT_MSG_WHISPER") then

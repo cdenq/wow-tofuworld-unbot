@@ -23,7 +23,11 @@ function UnBotCloseAll()
 	OnlineFrame:Hide();
 	NPCFrame:Hide();
 	UnBotFrame:Hide();
-	DisplayInfomation("Bot action bar closed. Type /unbot in chat to reopen it.");
+	if (type(UnBotCharConfig) ~= "table") then
+		UnBotCharConfig = {};
+	end
+	UnBotCharConfig.hidden = true;
+	DisplayInfomation("Bot action bar closed. It stays closed on this character until you type /unbot in chat.");
 end
 
 local function AddButton(name,fromParent,temp,gi,ci)
