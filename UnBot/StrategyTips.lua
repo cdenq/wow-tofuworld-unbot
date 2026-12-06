@@ -11,6 +11,10 @@ UnBotDailiesManaged = {
 	["dailies offtank"] = {"blood", "frost", "frost aoe", "unholy", "unholy aoe", "tank", "tank assist", "dps assist"},
 };
 
+-- Gathering (mod-tofubots-adjustments, paladins only): "gathering defensive" or "gathering aggressive" is in the bot's strategies while on (at most one, and the server turns Dailies off when it turns Gathering on, and the reverse). While on, the module zeroes every stock paladin aura action and the stock loot actions, so these rows are greyed out.
+UnBotGatheringPrefix = "gathering ";
+UnBotGatheringManaged = {"barmor", "bspeed", "rshadow", "rfrost", "rfire", "loot"};
+
 function InitializeStrategy()
 	ClassStrategyCO = {
 		[1] = {"grind", "Autonomous Activity", "Looks for targets in sight and attacks them when it has no target in combat.", nil},
@@ -53,6 +57,8 @@ function InitializeStrategy()
 		[38] = {"potions", "Potions", "Drinks potions in combat when needed.", nil},
 		[39] = {"loot", "Looting", "Loots nearby corpses.", nil},
 		[40] = {"naxx", "Naxxramas", "Naxxramas boss tactics (only inside Naxxramas).", nil},
+		[41] = {"gathering defensive", "Gathering: Defensive (Tofu)", "Tofu Worldview's escort mode for a paladin on gathering trips: stays on its fastest mount and follows you, in combat too, in Crusader Aura. It gets off only when it is knocked off in a fight, or when you are on foot and in combat; then it tanks your attackers in Devotion Aura (Righteous Fury, taunts off other group members) and mounts again after the fight. Never loots, eats, or drinks. Kept across logouts and restarts.", "PALADIN", "gathering"},
+		[42] = {"gathering aggressive", "Gathering: Aggressive (Tofu)", "Tofu Worldview's skinning-farm mode for a paladin: rides to nearby skinnable non-elite mobs in Crusader Aura, tags as many as it can keep inside their leash (ranged spells first), then fights them all at once with its spec rotation in Retribution Aura, so you can skin the corpses. Stops pulling at low health, at the pull limit, or when a mob would leash. Never loots; eats and drinks between pulls. Pulls only while it has Follow on. Kept across logouts and restarts.", "PALADIN", "gathering"},
 	};
 
 	ClassStrategyNC = {

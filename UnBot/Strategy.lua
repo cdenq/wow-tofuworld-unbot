@@ -59,7 +59,7 @@ local function CreateStrategyFrame(name)
 	strategyFrame.hint = strategyFrame:CreateFontString(strategyFrame:GetName().."Hint","ARTWORK","GameFontHighlightSmall");
 	strategyFrame.hint:SetPoint("BOTTOM",strategyFrame,"BOTTOM",0,16);
 	strategyFrame.hint:SetWidth(560);
-	strategyFrame.hint:SetText("Click a strategy to turn it on (lit) or off for this bot. Grey rows are run by Dailies while it is on. Hover a row for details.");
+	strategyFrame.hint:SetText("Click a strategy to turn it on (lit) or off for this bot. Grey rows are run by Dailies or Gathering while it is on. Hover a row for details.");
 	strategyFrame.rightText:SetShadowColor(0,0,0);
 	strategyFrame.rightText:SetShadowOffset(1,-1);
 
@@ -170,6 +170,7 @@ local function CreateStrategyListItem(name, scrollFrame, src, strategyType)
 		strategyOptionBtn.data = src[i];
 		strategyOptionBtn.strategyType = strategyType;
 		strategyOptionBtn.managed = false;
+		strategyOptionBtn.managedBy = nil;
 		if (src[i][2] ~= nil) then
 			strategyOptionBtn:SetText("|cff00ffff"..src[i][2].."|r");
 		end
@@ -231,6 +232,15 @@ function UnBotRecvStrategyCOInfo(strategyFrame, info)
 	end
 	strategyFrame.dailiesOn = dailiesOn;
 
+	-- Gathering is on when "gathering defensive" or "gathering aggressive" is listed; while it is on, its managed rows are greyed out.
+	local gatheringOn = false;
+	for i=1, #strategies do
+		if (string.sub(strategies[i], 1, string.len(UnBotGatheringPrefix)) == UnBotGatheringPrefix) then
+			gatheringOn = true;
+		end
+	end
+	strategyFrame.gatheringOn = gatheringOn;
+
 	for i=1, #(strategyFrame.leftScrollFrame.strategies) do
 		local strategy = strategyFrame.leftScrollFrame.strategies[i];
 		local active = ExistByTable(strategy.data[1], strategies);
@@ -238,14 +248,21 @@ function UnBotRecvStrategyCOInfo(strategyFrame, info)
 			active = dailiesOn;
 		end
 		UnBotUpdateStrategyOptionBtnState(strategy, active);
-		UnBotSetStrategyManaged(strategy, dailiesOn and ExistByTable(strategy.data[1], managed));
+		if (dailiesOn and ExistByTable(strategy.data[1], managed)) then
+			UnBotSetStrategyManaged(strategy, "Dailies");
+		elseif (gatheringOn and ExistByTable(strategy.data[1], UnBotGatheringManaged)) then
+			UnBotSetStrategyManaged(strategy, "Gathering");
+		else
+			UnBotSetStrategyManaged(strategy, nil);
+		end
 	end
 end
 
--- Greys out a row that Dailies runs, or restores it.
-function UnBotSetStrategyManaged(btn, managed)
-	btn.managed = managed;
-	if (managed) then
+-- Greys out a row that Dailies or Gathering runs (managedBy names which), or restores it (managedBy nil).
+function UnBotSetStrategyManaged(btn, managedBy)
+	btn.managed = (managedBy ~= nil);
+	btn.managedBy = managedBy;
+	if (btn.managed) then
 		btn:SetText("|cff808080"..btn.data[2].."|r");
 	else
 		btn:SetText("|cff00ffff"..btn.data[2].."|r");
@@ -304,6 +321,19 @@ function StrategyOption_OnEnter(btn, name, use, strategyType, data)
 		GameTooltip:AddLine("Needs the server's dailies feature on. A Blood death knight rides along like other classes until a Blood variant exists.",1,0.5,0,1);
 		GameTooltip:AddDoubleLine("Sends (whisper):","dailies",0,0.85,0.85,0,0.85,0.85);
 		GameTooltip:AddLine("Click: turn Dailies on or off",0.65,0.55,0,1);
+	elseif (data[5] == "gathering") then
+		local mode = string.sub(data[1], string.len(UnBotGatheringPrefix) + 1);
+		GameTooltip:AddLine("Paladins only. One Gathering mode at a time: turning one on turns the other off, and turns Dailies off (turning Dailies on turns Gathering off). While on, the paladin aura rows and Looting are grey: Gathering picks the aura itself and never loots.",1,0.5,0,1);
+		GameTooltip:AddLine("Needs the server's gathering feature on. The bot replies in a whisper.",1,0.5,0,1);
+		if (use) then
+			GameTooltip:AddDoubleLine("Sends (whisper):","gathering off",0,0.85,0.85,0,0.85,0.85);
+			GameTooltip:AddLine("Click: turn Gathering off",0.65,0.55,0,1);
+		else
+			GameTooltip:AddDoubleLine("Sends (whisper):","gathering "..mode,0,0.85,0.85,0,0.85,0.85);
+			GameTooltip:AddLine("Click: switch to Gathering ("..mode..")",0.65,0.55,0,1);
+		end
+	elseif (btn.managed and btn.managedBy == "Gathering") then
+		GameTooltip:AddLine("Overridden by Gathering right now: Gathering picks the aura itself and never loots, so this row does nothing while it is on. Turn Gathering off to use it.",1,0.5,0,1);
 	elseif (btn.managed) then
 		GameTooltip:AddLine("Run by Dailies right now: Dailies sets this itself and undoes manual changes within 2 seconds. Turn Dailies off to change it.",1,0.5,0,1);
 	else
@@ -327,11 +357,20 @@ function StrategyOption_OnClick(btn, strategyFrame, use, name, strategyType, com
 		return;
 	end
 	if (btn.managed) then
-		DisplayInfomation(btn.data[2].." is run by Dailies right now. Turn Dailies off first.");
+		DisplayInfomation(btn.data[2].." is run by "..(btn.managedBy or "Dailies").." right now. Turn "..(btn.managedBy or "Dailies").." off first.");
 		return;
 	end
 	if (btn.data ~= nil and btn.data[5] == "dailies") then
 		SendChatMessage("dailies", "WHISPER", nil, name);
+		strategyFrame.tickTime = GetTime();
+		return;
+	end
+	if (btn.data ~= nil and btn.data[5] == "gathering") then
+		if (use == true) then
+			SendChatMessage("gathering off", "WHISPER", nil, name);
+		else
+			SendChatMessage(tostring(command), "WHISPER", nil, name);
+		end
 		strategyFrame.tickTime = GetTime();
 		return;
 	end
