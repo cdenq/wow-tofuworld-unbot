@@ -215,11 +215,18 @@ function UnBotRecvStrategyCOInfo(strategyFrame, info)
 		table.insert(strategies, proText);
 	end
 	
-	-- Dailies is on when any of its variants is listed; while it is on, the strategies it manages are greyed out.
+	-- Dailies is on when any listed strategy starts with "dailies "; while it is on, the strategies its current mode manages are greyed out.
 	local dailiesOn = false;
-	for i=1, #UnBotDailiesVariants do
-		if (ExistByTable(UnBotDailiesVariants[i], strategies) == true) then
+	local managed = {};
+	for i=1, #strategies do
+		if (string.sub(strategies[i], 1, string.len(UnBotDailiesPrefix)) == UnBotDailiesPrefix) then
 			dailiesOn = true;
+			local list = UnBotDailiesManaged[strategies[i]];
+			if (list ~= nil) then
+				for j=1, #list do
+					table.insert(managed, list[j]);
+				end
+			end
 		end
 	end
 	strategyFrame.dailiesOn = dailiesOn;
@@ -231,7 +238,7 @@ function UnBotRecvStrategyCOInfo(strategyFrame, info)
 			active = dailiesOn;
 		end
 		UnBotUpdateStrategyOptionBtnState(strategy, active);
-		UnBotSetStrategyManaged(strategy, dailiesOn and ExistByTable(strategy.data[1], UnBotDailiesManaged));
+		UnBotSetStrategyManaged(strategy, dailiesOn and ExistByTable(strategy.data[1], managed));
 	end
 end
 
@@ -293,8 +300,8 @@ function StrategyOption_OnEnter(btn, name, use, strategyType, data)
 	GameTooltip:AddDoubleLine("Classes:",ClassListText(data[4]),0.6,0.6,0.6,1,1,1);
 	GameTooltip:AddLine(" ",1,1,1,1);
 	if (data[5] == "dailies") then
-		GameTooltip:AddLine("Replaces while on: Blood, Frost, Frost AoE, Unholy, Unholy AoE, and Tank; it also sets DPS Assist (or Tank and Tank Assist while it tanks for you). Those rows are grey while Dailies is on.",1,0.5,0,1);
-		GameTooltip:AddLine("Needs the server's dailies feature on. A Blood death knight keeps its usual strategy until a Blood variant exists.",1,0.5,0,1);
+		GameTooltip:AddLine("Frost or Unholy death knight: replaces Blood, Frost, Frost AoE, Unholy, Unholy AoE, and Tank, and sets DPS Assist (or Tank and Tank Assist while it tanks for you); those rows are grey while Dailies is on. Healers and everyone else: adds Dailies Follow (and Dailies Healer for healer specs) and replaces nothing.",1,0.5,0,1);
+		GameTooltip:AddLine("Needs the server's dailies feature on. A Blood death knight rides along like other classes until a Blood variant exists.",1,0.5,0,1);
 		GameTooltip:AddDoubleLine("Sends (whisper):","dailies",0,0.85,0.85,0,0.85,0.85);
 		GameTooltip:AddLine("Click: turn Dailies on or off",0.65,0.55,0,1);
 	elseif (btn.managed) then

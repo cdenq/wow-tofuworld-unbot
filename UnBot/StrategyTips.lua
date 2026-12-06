@@ -3,9 +3,13 @@
 ClassStrategyCO = {};
 ClassStrategyNC = {};
 
--- Dailies (mod-tofubots-adjustments): its variants, and the strategies it switches off or manages itself while on.
-UnBotDailiesVariants = {"dailies frost", "dailies unholy", "dailies offtank"};
-UnBotDailiesManaged = {"blood", "frost", "frost aoe", "unholy", "unholy aoe", "tank", "tank assist", "dps assist"};
+-- Dailies (mod-tofubots-adjustments, every class): Dailies reads as on when any of the bot's combat strategies starts with "dailies " (so a new mode needs no change here). Per mode, the strategies it switches off or manages itself while on (greyed out); "dailies follow" and "dailies healer" add to the stock strategies and replace none.
+UnBotDailiesPrefix = "dailies ";
+UnBotDailiesManaged = {
+	["dailies frost"] = {"blood", "frost", "frost aoe", "unholy", "unholy aoe", "tank", "tank assist", "dps assist"},
+	["dailies unholy"] = {"blood", "frost", "frost aoe", "unholy", "unholy aoe", "tank", "tank assist", "dps assist"},
+	["dailies offtank"] = {"blood", "frost", "frost aoe", "unholy", "unholy aoe", "tank", "tank assist", "dps assist"},
+};
 
 function InitializeStrategy()
 	ClassStrategyCO = {
@@ -28,7 +32,7 @@ function InitializeStrategy()
 		[17] = {"frost aoe", "Frost AoE", "Death knight Frost area rotation.", "DEATHKNIGHT"},
 		[18] = {"unholy", "Unholy", "Death knight Unholy rotation.", "DEATHKNIGHT"},
 		[19] = {"unholy aoe", "Unholy AoE", "Death knight Unholy area rotation.", "DEATHKNIGHT"},
-		[20] = {"dailies", "Dailies (Tofu)", "Tofu Worldview's dailies rotation for death knights: the Frost or Unholy variant for its main talent tree, in Unholy Presence, with quest pulls while you have Autonomous Activity (grind) on outside combat. While you are dead, one Unholy dailies bot tanks for you until you are back. The choice is kept across logouts and restarts.", "DEATHKNIGHT", "dailies"},
+		[20] = {"dailies", "Dailies (Tofu)", "Tofu Worldview's dailies mode, picked by the server for the bot's class and main talent tree. Frost or Unholy death knight: its dailies rotation in Unholy Presence, with quest pulls while you have Autonomous Activity (grind) on outside combat; while you are dead, one Unholy dailies bot tanks for you until you are back. Healer spec (Holy or Discipline priest, Restoration druid or shaman, Holy paladin): rides along on its best mount and heals only the tank (at 55% health or lower, up to 80%) and itself. Everyone else, Blood death knights included: rides along on its best mount, never starts a fight, and fights back only when attacked on foot. The choice is kept across logouts and restarts.", nil, "dailies"},
 		[21] = {"fire", "Fire", "Mage Fire rotation.", "MAGE"},
 		[22] = {"arcane", "Arcane", "Mage Arcane rotation.", "MAGE"},
 		[23] = {"shadow", "Shadow", "Priest Shadow rotation.", "PRIEST"},
