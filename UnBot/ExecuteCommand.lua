@@ -27,7 +27,7 @@ function CommandShowNPCFrame(index)
 end
 
 function CommandShowStrategyFrame(index)
-	local targetClass = UnitClass("target");
+	local _, targetClass = UnitClass("target");
 	local targetName = UnitName("target");
 	local isParty = UnitInParty("target");
 	local isRaid = UnitInRaid("target");
@@ -368,4 +368,56 @@ function CommandAddFriends(index)
 			end
 		end
 	end
+end
+
+
+-- ---------------- Tofu Worldview commands (mod-tofubots-adjustments)
+
+-- True when the target is a member of your party or raid other than you (one of your bots).
+local function TargetIsPartyBot()
+	if (not UnitExists("target") or not UnitIsPlayer("target") or UnitIsUnit("target", "player")) then
+		return false;
+	end
+	return UnitInParty("target") ~= nil or UnitInRaid("target") ~= nil;
+end
+
+-- Sends the command to the targeted bot when you target one of your party's bots, else to the whole party (party chat). A creature target is left alone, so commands that use your target (ride) see it.
+function CommandTofuBotOrParty(index)
+	local command = UnBotExecuteCommand[index];
+	if (TargetIsPartyBot()) then
+		SendChatMessage(command, "WHISPER", nil, UnitName("target"));
+		DisplayInfomation("Sent '"..command.."' to "..UnitName("target")..".");
+	elseif (GetNumPartyMembers() > 0 or GetNumRaidMembers() > 0) then
+		SendChatMessage(command, "PARTY");
+	else
+		DisplayInfomation("You are not in a group with any bots.");
+	end
+end
+
+local function NeedPartyBotTarget()
+	if (not TargetIsPartyBot()) then
+		DisplayInfomation("Target one of your party's bots first.");
+		return nil;
+	end
+	return UnitName("target");
+end
+
+-- Window of the targeted bot's vehicle spells (from "vcast ?"); a click sends "vcast <spell ID>", cast on your target at that moment.
+function CommandTofuVehicleSpells(index)
+	local targetName = NeedPartyBotTarget();
+	if (targetName == nil) then
+		return;
+	end
+	local targetClass = UnitClass("target");
+	CreateIconsByUnBotBagsFrame(0, "UnBotVehicleSpells"..targetName, 3, false, {}, targetName, targetClass, "Vehicle Spells", FlushItemsToBags, UnBotExecuteCommand[index], GetItemFunc);
+end
+
+-- Window of the targeted bot's usable quest items (from "qitem ?"); a click sends "qitem <link>", used on your target at that moment.
+function CommandTofuQuestItems(index)
+	local targetName = NeedPartyBotTarget();
+	if (targetName == nil) then
+		return;
+	end
+	local targetClass = UnitClass("target");
+	CreateIconsByUnBotBagsFrame(0, "UnBotQuestItems"..targetName, 4, false, {}, targetName, targetClass, "Quest Items", FlushItemsToBags, UnBotExecuteCommand[index], GetItemFunc);
 end

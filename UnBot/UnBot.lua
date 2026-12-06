@@ -107,11 +107,18 @@ function InitializeUnBotFrame()
 	for i=1, 11 do
 		UpdateGroupButtonActive(i,false);
 	end
-	for i=1, #UnBotCommandToGroups do
-		if (UnBotExecuteCommand[i] ~= nil and UnBotExecuteCommand[i] ~= "") then
-			local toGroup = UnBotCommandToGroups[i];
-			local newFrame = AddButton("UnBotSubCommandButton",_G["UnBotSubFrame"..tostring(toGroup)],"UnBotCommandSubButtonTemplate",toGroup,i);
+	-- Flyout order: by UnBotCommandOrder[i] when set (Tofu buttons placed next to related upstream ones), else by command number.
+	local order = {};
+	-- pairs, not #: the command numbers have gaps (100 is unused), and # stops at the first gap.
+	for i, _ in pairs(UnBotCommandToGroups) do
+		if (type(i) == "number" and i >= 1 and UnBotExecuteCommand[i] ~= nil and UnBotExecuteCommand[i] ~= "") then
+			table.insert(order, i);
 		end
+	end
+	table.sort(order, function(a, b) return (UnBotCommandOrder[a] or a) < (UnBotCommandOrder[b] or b) end);
+	for _, i in ipairs(order) do
+		local toGroup = UnBotCommandToGroups[i];
+		local newFrame = AddButton("UnBotSubCommandButton",_G["UnBotSubFrame"..tostring(toGroup)],"UnBotCommandSubButtonTemplate",toGroup,i);
 	end
 
 	for i=1, 11 do
@@ -125,7 +132,9 @@ function InitializeUnBotFrame()
 end
 
 local function GetCommandTypeTextByType(typeIndex)
-	if (typeIndex == 4) then
+	if (typeIndex == 5) then
+		return "Targeted bot, or whole party";
+	elseif (typeIndex == 4) then
 		return "Target entire party";
 	elseif (typeIndex == 3) then
 		return "Requires hostile target";

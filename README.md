@@ -13,18 +13,31 @@ This plugin has been completely localized from Chinese to English, including:
 
 ## Tofu Worldview fork
 
-This fork (`cdenq/wow-tofuworld-unbot`, branch `tofu`) adds an 11th button group, **Tofu**, for the bot commands of the Tofu Worldview server's `mod-tofubots-adjustments` module. They work only on that server, and only for your own altbots, addclass bots, and grouped autonomous alts (random bots ignore them).
+This fork (`cdenq/wow-tofuworld-unbot`, branch `tofu`) adds buttons for the bot commands of the Tofu Worldview server's `mod-tofubots-adjustments` module and reworks the strategy editor. The Tofu commands work only on that server, and only for your own altbots, addclass bots, and grouped autonomous alts (random bots ignore them). Every button's tooltip says how to use it. Shipped to Tofu Worldview players in the launcher's addon pack.
+
+"Targeted bot, or party" buttons: with one of your party's bots targeted they whisper only that bot; with nothing (or a non-bot) targeted they go to party chat, so every bot of yours in your party (your subgroup in a raid) acts.
+
+Vehicle menu (group 11):
 
 | Button | Sends | To |
 |---|---|---|
-| Get On Target | `ride` | party chat; needs a target (a quest vehicle or click-to-ride NPC) |
-| Leave Vehicle | `leave vehicle` | party chat |
-| Use Quest Item on Target | `qitem` | party chat; needs a target |
-| Vehicle Spell 1 to 6 | `vcast 1` to `vcast 6` | party chat |
-| Sync Quests | `qsync` | party chat |
-| Dailies On/Off | `dailies` | whisper to the targeted death knight bot |
+| Get On Vehicle | `ride` | targeted bot, or party. A targeted vehicle or NPC is what the bots get on; a targeted bot (or no target) gets on the vehicle nearest to it |
+| Leave Vehicle | `leave vehicle` | targeted bot, or party |
+| Repeat Vehicle Spells | `vcast ?` | targeted bot, or party; bots whisper `Vehicle spells (<vehicle>): 1 <link> ...` (they also do this on their own when they get in) |
+| Vehicle Spells Window | `vcast ?`, then `vcast <spell ID>` | the targeted bot: a window of its vehicle spells as icons; a click casts that spell on your current target |
+| Vehicle Spell 1 to 6 | `vcast 1` to `vcast 6` | party; cast on your target |
 
-Closing the bar (its close button, or `/unbot` while it is open) is remembered per character: the bar stays hidden at later logins until you type `/unbot` again (saved variable `UnBotCharConfig`). Party chat reaches only your own subgroup in a raid. The Tofu group button has its own keybind (Key Bindings, UnBot Controller Bar, Bot Command ActionButton 11). Install: replace the `UnBot` folder in `Interface/AddOns` with this repo's `UnBot` folder; `YssBossLoot` is unchanged.
+Quest menu (group 8, after Quest Status):
+
+| Button | Sends | To |
+|---|---|---|
+| Sync Quests | `qsync` | targeted bot, or party |
+| Use Quest Item on Target | `qitem` | party; needs a target; each bot picks the quest item that fits it |
+| Choose Quest Item | `qitem ?`, then `qitem <link>` | the targeted bot: a window of its usable quest items; a click uses that item on your current target |
+
+Strategy editor (Bot Strategy Editor button): a larger window (600 by 480) with one-line rows (long titles end in "..."; the tooltip has the full text), only the strategies registered for the bot's class in the Tofu playerbots fork (names checked against `wow-tofuworld-playerbots`; upstream names the fork no longer has were dropped, and `conserve mana` became `save mana`), death knight rotations, and a Dailies (Tofu) row for death knights. Dailies is toggled with the `dailies` whisper; while it is on, the strategies it runs itself (Blood, Frost, Frost AoE, Unholy, Unholy AoE, Tank, Tank Assist, DPS Assist) are grey and refuse clicks.
+
+Closing the bar (its close button, or `/unbot` while it is open) is remembered per character: the bar stays hidden at later logins until you type `/unbot` again (saved variable `UnBotCharConfig`). The Tofu buttons' group has its own keybind (Key Bindings, UnBot Controller Bar, Bot Command ActionButton 11). Without the launcher, install by hand: replace the `UnBot` folder in `Interface/AddOns` with this repo's `UnBot` folder; `YssBossLoot` is unchanged.
 
 ## Installation
 

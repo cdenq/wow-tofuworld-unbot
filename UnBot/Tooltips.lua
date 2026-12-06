@@ -19,6 +19,21 @@ UnBotCommandRealize = {
 [79] = CommandFriendsInvite,
 [80] = CommandReadyCheck,
 [88] = CommandAddFriends,
+[90] = CommandTofuBotOrParty,
+[91] = CommandTofuBotOrParty,
+[99] = CommandTofuBotOrParty,
+[101] = CommandTofuBotOrParty,
+[102] = CommandTofuVehicleSpells,
+[103] = CommandTofuQuestItems,
+};
+
+-- Flyout order for buttons placed next to related upstream ones (UnBot.lua sorts by this, else by command number).
+UnBotCommandOrder = {
+[92] = 21.2,
+[99] = 21.1,
+[101] = 91.1,
+[102] = 91.2,
+[103] = 21.3,
 };
 
 UnBotCommandToGroups = {
@@ -115,15 +130,17 @@ UnBotCommandToGroups = {
 -- Tofu Worldview: mod-tofubots-adjustments commands
 [90] = 11,
 [91] = 11,
-[92] = 11,
+[92] = 8,
 [93] = 11,
 [94] = 11,
 [95] = 11,
 [96] = 11,
 [97] = 11,
 [98] = 11,
-[99] = 11,
-[100] = 11,
+[99] = 8,
+[101] = 11,
+[102] = 11,
+[103] = 8,
 };
 
 UnBotIconFiles = {
@@ -228,7 +245,9 @@ UnBotIconFiles = {
 [97] = 410,
 [98] = 416,
 [99] = 926,
-[100] = 5454,
+[101] = 3730,
+[102] = 413,
+[103] = 4437,
 };
 
 UnBotTooltipTitle = {
@@ -323,7 +342,7 @@ UnBotTooltipTitle = {
 [88] = "Add Party as Friends",
 [89] = "Bot Leveling",
 -- Tofu Worldview: mod-tofubots-adjustments commands
-[90] = "Get On Target",
+[90] = "Get On Vehicle",
 [91] = "Leave Vehicle",
 [92] = "Use Quest Item on Target",
 [93] = "Vehicle Spell 1",
@@ -333,7 +352,9 @@ UnBotTooltipTitle = {
 [97] = "Vehicle Spell 5",
 [98] = "Vehicle Spell 6",
 [99] = "Sync Quests",
-[100] = "Dailies On/Off",
+[101] = "Repeat Vehicle Spells",
+[102] = "Vehicle Spells Window",
+[103] = "Choose Quest Item",
 };
 
 UnBotTooltipHelp = {
@@ -391,7 +412,7 @@ UnBotTooltipHelp = {
 [51] = "Selected druid bot uses bear or dire bear form to pull enemies.",
 [52] = "Selected druid bot uses cat form for DPS in combat.",
 [53] = "Selected druid bot is in healing mode during combat.",
-[54] = "Open strategy editor window for detailed combat and non-combat strategy settings for selected bot.",
+[54] = "Opens the strategy editor for the targeted bot: the combat and out-of-combat strategies for its class, lit when on. Click a strategy to turn it on or off; hover one for what it does. Death knights also get Dailies (Tofu Worldview), which runs some of the others itself while on.",
 [55] = "Selected paladin bot activates frost resistance aura.",
 [56] = "Selected paladin bot activates fire resistance aura.",
 [57] = "Selected paladin bot activates devotion aura.",
@@ -428,17 +449,19 @@ UnBotTooltipHelp = {
 [88] = "Add all bots in party as friends.",
 [89] = "Party bots automatically attack nearby monsters that give experience.",
 -- Tofu Worldview: mod-tofubots-adjustments commands
-[90] = "Party bots walk to your target (a quest vehicle or a click-to-ride NPC) and get on. With no target while you sit in a vehicle, they get on your vehicle.",
-[91] = "Party bots leave the vehicle they sit in.",
-[92] = "Party bots take your target without attacking it, walk into range, and use the quest item that fits it.",
-[93] = "Party bots in a vehicle cast its spell in slot 1 on your target. While you drive the same kind of vehicle, they copy your vehicle spells on their own.",
-[94] = "Party bots in a vehicle cast its spell in slot 2 on your target.",
-[95] = "Party bots in a vehicle cast its spell in slot 3 on your target.",
-[96] = "Party bots in a vehicle cast its spell in slot 4 on your target.",
-[97] = "Party bots in a vehicle cast its spell in slot 5 on your target.",
-[98] = "Party bots in a vehicle cast its spell in slot 6 on your target.",
-[99] = "Party bots on your map take every quest in your log they can take and copy your kill and object progress, never completing a quest or turning it in.",
-[100] = "Toggles the Tofu dailies strategy on the targeted death knight bot (Frost and Unholy). The choice is kept across logouts and restarts.",
+[90] = "Puts bots on a vehicle or click-to-ride NPC. How to use: target the vehicle or NPC and click, and every bot in your party walks to it and gets on. Target one of your bots instead and click, and only that bot gets on the vehicle nearest to it. With nothing targeted, each bot gets on the vehicle nearest to itself (within 40 yards). Each bot whispers its vehicle's spells when it gets in.",
+[91] = "Gets bots out of their vehicles. Target one of your bots to get only that bot out; with nothing targeted (or a non-bot target) every bot in your party gets out.",
+[92] = "Bots use a quest item on your target. How to use: target the mob or NPC the quest item is for, then click: each bot picks the quest item in its bags that fits the target, walks into range, and uses it (it says 'Using <item> on <target>.'). Items aimed at the ground land at your target; items aimed at an object use the object nearest your target. To pick the item yourself, use Choose Quest Item.",
+[93] = "Every bot of yours in a vehicle casts its vehicle's spell in slot 1 on your target. How to use: target the enemy and click. Use Repeat Vehicle Spells to see what slot 1 is. While you drive the same kind of vehicle, your bots copy your vehicle spells without this button.",
+[94] = "Every bot of yours in a vehicle casts its vehicle's spell in slot 2 on your target. How to use: target the enemy and click. Use Repeat Vehicle Spells to see what slot 2 is.",
+[95] = "Every bot of yours in a vehicle casts its vehicle's spell in slot 3 on your target. How to use: target the enemy and click. Use Repeat Vehicle Spells to see what slot 3 is.",
+[96] = "Every bot of yours in a vehicle casts its vehicle's spell in slot 4 on your target. How to use: target the enemy and click. Use Repeat Vehicle Spells to see what slot 4 is.",
+[97] = "Every bot of yours in a vehicle casts its vehicle's spell in slot 5 on your target. How to use: target the enemy and click. Use Repeat Vehicle Spells to see what slot 5 is.",
+[98] = "Every bot of yours in a vehicle casts its vehicle's spell in slot 6 on your target. How to use: target the enemy and click. Use Repeat Vehicle Spells to see what slot 6 is.",
+[99] = "Bots take every quest in your log that they can take and copy your kill, object, and exploration progress, stopping one step short of complete; nothing is turned in. Target one of your bots to sync only that bot; with nothing targeted the whole party syncs. Bots must be on your map. Quest Status only lists a bot's quests, and the Questing strategy only takes quests from the NPC you talk to; this copies the quests you already have.",
+[101] = "Bots whisper their vehicle's spells with slot numbers 1 to 6, as links you can hover to read. Target one of your bots to ask only that bot; with nothing targeted every bot in your party answers (bots not in a vehicle say so).",
+[102] = "Opens a window with one bot's vehicle spells as icons. How to use: target the bot and click. Then target the enemy and click a spell icon: that bot's vehicle casts it on your target. Click Refresh after the bot changes vehicle.",
+[103] = "Opens a window with one bot's usable quest items. How to use: target the bot and click. Then target the mob or NPC and click an item: that bot uses it on your target. Click Refresh after the bot's bags change.",
 };
 
 UnBotExecuteCommand = {
@@ -542,7 +565,9 @@ UnBotExecuteCommand = {
 [97] = "vcast 5",
 [98] = "vcast 6",
 [99] = "qsync",
-[100] = "dailies",
+[101] = "vcast ?",
+[102] = "vcast ",
+[103] = "qitem ",
 };
 
 --1 = No target required
@@ -641,8 +666,8 @@ UnBotCommandType = {
 [88] = 4,
 [89] = 4,
 -- Tofu Worldview: mod-tofubots-adjustments commands
-[90] = 3,
-[91] = 4,
+[90] = 5,
+[91] = 5,
 [92] = 3,
 [93] = 4,
 [94] = 4,
@@ -650,6 +675,8 @@ UnBotCommandType = {
 [96] = 4,
 [97] = 4,
 [98] = 4,
-[99] = 4,
-[100] = 2,
+[99] = 5,
+[101] = 5,
+[102] = 2,
+[103] = 2,
 };

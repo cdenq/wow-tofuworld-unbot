@@ -1,4 +1,13 @@
-﻿
+﻿-- Window types: 1 bot bags ("c"), 2 bot spells ("spells"), 3 vehicle spells ("vcast ?", Tofu), 4 quest items ("qitem ?", Tofu).
+function UnBotIsItemBags(bagsType)
+	return bagsType == 1 or bagsType == 4;
+end
+
+function UnBotIsSpellBags(bagsType)
+	return bagsType == 2 or bagsType == 3;
+end
+
+
 function UnBotTick(bagsFrame, tick)
 	if (bagsFrame.lastFlushTick > 0) then
 		if  ((tick - bagsFrame.lastFlushTick) > bagsFrame.waitFlushTime) then
@@ -105,13 +114,13 @@ function UnBotShowButtonTips(newFrame, fromParent)
 		if (itemID ~= nil and itemID > 0) then
 			local needQuery = fromParent.dataGroup[newFrame.dataIndex][5];
 			if (needQuery == false) then
-				if (fromParent.bagsType == 1) then
+				if (UnBotIsItemBags(fromParent.bagsType)) then
 					GameTooltip:SetHyperlink("item:"..itemID..":0:0:0:0:0:0:0");
 					if (fromParent.dataGroup[newFrame.dataIndex][7] ~= nil and fromParent.dataGroup[newFrame.dataIndex][7] > 1) then
 						GameTooltip:AddLine(" ",1,1,1,1);
 						GameTooltip:AddDoubleLine("Quantity:",tostring(fromParent.dataGroup[newFrame.dataIndex][7]),0,0.8,0.8,0.8,0.8,0);
 					end
-				elseif (fromParent.bagsType == 2) then
+				elseif (UnBotIsSpellBags(fromParent.bagsType)) then
 					local spellLink = GetSpellLink(itemID);
 					if (spellLink ~= nil) then
 						GameTooltip:SetHyperlink(spellLink);
@@ -137,17 +146,21 @@ function UnBotShowButtonTips(newFrame, fromParent)
 				GameTooltip:AddLine("This item has not appeared in your inventory before, server query required. Click the refresh button below to redisplay",1,0,0,1);
 			end
 			GameTooltip:AddLine(" ",1,1,1,1);
-			if (fromParent.command ~= nil and fromParent.command ~= "") then
+			if (fromParent.bagsType == 3) then
+				GameTooltip:AddLine("Left Click: "..fromParent.target.."'s vehicle casts this on your current target (target the enemy first).",0.65,0.55,0,1);
+			elseif (fromParent.bagsType == 4) then
+				GameTooltip:AddLine("Left Click: "..fromParent.target.." uses this on your current target (target the mob or NPC first).",0.65,0.55,0,1);
+			elseif (fromParent.command ~= nil and fromParent.command ~= "") then
 				GameTooltip:AddLine("Left Click: Make "..fromParent.target.." "..fromParent.activeText,0.65,0.55,0,1);
 			end
-			if (fromParent.bagsType == 1) then
+			if (UnBotIsItemBags(fromParent.bagsType)) then
 				GameTooltip:AddLine("Right Click: Hide this item",0.65,0.55,0,1);
-			elseif (fromParent.bagsType == 2) then
+			elseif (UnBotIsSpellBags(fromParent.bagsType)) then
 				GameTooltip:AddLine("Right Click: Hide this spell",0.65,0.55,0,1);
 			else
 				GameTooltip:AddLine("Right Click: Hide this icon",0.65,0.55,0,1);
 			end
-			if (fromParent.bagsType == 2) then
+			if (UnBotIsSpellBags(fromParent.bagsType)) then
 				GameTooltip:AddDoubleLine("Spell ID:",tostring(itemID),0,0.8,0.8,0.8,0,0);
 			end
 		else
@@ -435,7 +448,7 @@ function UpdateUnBotBagsFramePage(bagsFrame)
 			bagsFrame.bgIconsGroup[groupIndex].Icon:SetTexture(icon);
 			bagsFrame.bgIconsGroup[groupIndex].bagsIcon = name;
 			bagsFrame.bgIconsGroup[groupIndex].iconIndex = bagsFrame.dataGroup[i][1];
-			if (bagsFrame.bagsType == 1 and bagsFrame.dataGroup[i][7] ~= nil and bagsFrame.dataGroup[i][7] > 1) then
+			if (UnBotIsItemBags(bagsFrame.bagsType) and bagsFrame.dataGroup[i][7] ~= nil and bagsFrame.dataGroup[i][7] > 1) then
 				bagsFrame.bgIconsGroup[groupIndex].countLabel:SetText(tostring(bagsFrame.dataGroup[i][7]));
 			else
 				bagsFrame.bgIconsGroup[groupIndex].countLabel:SetText(" ");
@@ -463,13 +476,13 @@ function ExecuteCommandByBagsItem(bagsFrame,index)
 				return false;
 			end
 		end
-		if (bagsFrame.bagsType == 1) then
+		if (UnBotIsItemBags(bagsFrame.bagsType)) then
 			local itemID = bagsFrame.dataGroup[index][2];
 			-- local itemName = bagsFrame.dataGroup[index][3];
 			local itemLink
 			_,itemLink,_,_,_,_,_,_,_,_ = GetItemInfo(tostring(itemID));
 			SendChatMessage(bagsFrame.command..itemLink, "WHISPER", nil, bagsFrame.target);
-		elseif (bagsFrame.bagsType == 2) then
+		elseif (UnBotIsSpellBags(bagsFrame.bagsType)) then
 			local itemID = bagsFrame.dataGroup[index][2];
 			SendChatMessage(bagsFrame.command..tostring(itemID), "WHISPER", nil, bagsFrame.target);
 		end
@@ -502,6 +515,10 @@ function FlushItemsToBags(bagsFrame,command)
 		SendChatMessage("c", "WHISPER", nil, bagsFrame.target);
 	elseif (bagsFrame.bagsType == 2) then
 		SendChatMessage("spells", "WHISPER", nil, bagsFrame.target);
+	elseif (bagsFrame.bagsType == 3) then
+		SendChatMessage("vcast ?", "WHISPER", nil, bagsFrame.target);
+	elseif (bagsFrame.bagsType == 4) then
+		SendChatMessage("qitem ?", "WHISPER", nil, bagsFrame.target);
 	end
 	bagsFrame.lastFlushTick = GetTime();
 end
