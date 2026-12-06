@@ -100,7 +100,7 @@ function InitializeUnBotFrame()
 	if (UnBotCommandBarConfig == nil) then
 		UnBotCommandBarConfig = {};
 	end
-	for i=1, 10 do
+	for i=1, 11 do
 		UpdateGroupButtonActive(i,false);
 	end
 	for i=1, #UnBotCommandToGroups do
@@ -110,7 +110,7 @@ function InitializeUnBotFrame()
 		end
 	end
 
-	for i=1, 10 do
+	for i=1, 11 do
 		local groupButton = _G["UnBotCommandButton"..tostring(i)];
 		ResetCommandToAction(groupButton, UnBotCommandBarConfig[i],false);
 	end
@@ -157,7 +157,7 @@ function CommandButton_OnEnter(self,index,btnType)
 end
 
 function UnBotHideAllSubFrame()
-	for i=0, 10 do
+	for i=0, 11 do
 		local frameObject = _G["UnBotSubFrame"..tostring(i)];
 		if (frameObject ~= nil) then
 			frameObject:Hide();
@@ -240,7 +240,7 @@ function GetIconPathByIndex(index)
 end
 
 function UnBotUpdateHotkeys()
-	for i=1, 10 do
+	for i=1, 11 do
 		local groupButtonLabel = _G["UnBotCommandButton"..tostring(i).."Label"];
 		if (groupButtonLabel ~= nil) then
 			local bindingKey = GetBindingKey("CLICK UnBotCommandButton"..tostring(i)..":LeftButton");

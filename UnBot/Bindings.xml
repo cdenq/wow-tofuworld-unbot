@@ -29,6 +29,9 @@
 	<Binding name="CLICK UnBotCommandButton10:LeftButton" runOnUp="true">		
 		-- NULL_FUNCTION();
 	</Binding>
+	<Binding name="CLICK UnBotCommandButton11:LeftButton" runOnUp="true">
+		-- NULL_FUNCTION();
+	</Binding>
 	<Binding name="CLICK UnBotCommandButtonFunc:LeftButton" runOnUp="true">		
 		-- NULL_FUNCTION();
 	</Binding>	

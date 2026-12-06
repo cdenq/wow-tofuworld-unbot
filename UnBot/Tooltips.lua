@@ -112,6 +112,18 @@ UnBotCommandToGroups = {
 [87] = 1,
 [88] = 10,
 [89] = 2,
+-- Tofu Worldview: mod-tofubots-adjustments commands
+[90] = 11,
+[91] = 11,
+[92] = 11,
+[93] = 11,
+[94] = 11,
+[95] = 11,
+[96] = 11,
+[97] = 11,
+[98] = 11,
+[99] = 11,
+[100] = 11,
 };
 
 UnBotIconFiles = {
@@ -204,7 +216,19 @@ UnBotIconFiles = {
 [86] = 74,
 [87] = 3598,
 [88] = 174,
-[89] = 103
+[89] = 103,
+-- Tofu Worldview: mod-tofubots-adjustments commands
+[90] = 412,
+[91] = 406,
+[92] = 1967,
+[93] = 417,
+[94] = 405,
+[95] = 415,
+[96] = 420,
+[97] = 410,
+[98] = 416,
+[99] = 926,
+[100] = 5454,
 };
 
 UnBotTooltipTitle = {
@@ -298,6 +322,18 @@ UnBotTooltipTitle = {
 [87] = "Bot Online",
 [88] = "Add Party as Friends",
 [89] = "Bot Leveling",
+-- Tofu Worldview: mod-tofubots-adjustments commands
+[90] = "Get On Target",
+[91] = "Leave Vehicle",
+[92] = "Use Quest Item on Target",
+[93] = "Vehicle Spell 1",
+[94] = "Vehicle Spell 2",
+[95] = "Vehicle Spell 3",
+[96] = "Vehicle Spell 4",
+[97] = "Vehicle Spell 5",
+[98] = "Vehicle Spell 6",
+[99] = "Sync Quests",
+[100] = "Dailies On/Off",
 };
 
 UnBotTooltipHelp = {
@@ -391,6 +427,18 @@ UnBotTooltipHelp = {
 [87] = "Make specified bot go online.",
 [88] = "Add all bots in party as friends.",
 [89] = "Party bots automatically attack nearby monsters that give experience.",
+-- Tofu Worldview: mod-tofubots-adjustments commands
+[90] = "Party bots walk to your target (a quest vehicle or a click-to-ride NPC) and get on. With no target while you sit in a vehicle, they get on your vehicle.",
+[91] = "Party bots leave the vehicle they sit in.",
+[92] = "Party bots take your target without attacking it, walk into range, and use the quest item that fits it.",
+[93] = "Party bots in a vehicle cast its spell in slot 1 on your target. While you drive the same kind of vehicle, they copy your vehicle spells on their own.",
+[94] = "Party bots in a vehicle cast its spell in slot 2 on your target.",
+[95] = "Party bots in a vehicle cast its spell in slot 3 on your target.",
+[96] = "Party bots in a vehicle cast its spell in slot 4 on your target.",
+[97] = "Party bots in a vehicle cast its spell in slot 5 on your target.",
+[98] = "Party bots in a vehicle cast its spell in slot 6 on your target.",
+[99] = "Party bots on your map take every quest in your log they can take and copy your kill and object progress, never completing a quest or turning it in.",
+[100] = "Toggles the Tofu dailies strategy on the targeted death knight bot (Frost and Unholy). The choice is kept across logouts and restarts.",
 };
 
 UnBotExecuteCommand = {
@@ -483,6 +531,18 @@ UnBotExecuteCommand = {
 [87] = ".playerbot bot add",
 -- [88] = "add friends"
 [89] = "grind",
+-- Tofu Worldview: mod-tofubots-adjustments commands
+[90] = "ride",
+[91] = "leave vehicle",
+[92] = "qitem",
+[93] = "vcast 1",
+[94] = "vcast 2",
+[95] = "vcast 3",
+[96] = "vcast 4",
+[97] = "vcast 5",
+[98] = "vcast 6",
+[99] = "qsync",
+[100] = "dailies",
 };
 
 --1 = No target required
@@ -580,4 +640,16 @@ UnBotCommandType = {
 [87] = 2,
 [88] = 4,
 [89] = 4,
+-- Tofu Worldview: mod-tofubots-adjustments commands
+[90] = 3,
+[91] = 4,
+[92] = 3,
+[93] = 4,
+[94] = 4,
+[95] = 4,
+[96] = 4,
+[97] = 4,
+[98] = 4,
+[99] = 4,
+[100] = 2,
 };

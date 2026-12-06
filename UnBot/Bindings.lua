@@ -13,4 +13,5 @@ _G["BINDING_NAME_CLICK UnBotCommandButton7:LeftButton"] = "Bot Command ActionBut
 _G["BINDING_NAME_CLICK UnBotCommandButton8:LeftButton"] = "Bot Command ActionButton 8";
 _G["BINDING_NAME_CLICK UnBotCommandButton9:LeftButton"] = "Bot Command ActionButton 9";
 _G["BINDING_NAME_CLICK UnBotCommandButton10:LeftButton"] = "Bot Command ActionButton 10";
+_G["BINDING_NAME_CLICK UnBotCommandButton11:LeftButton"] = "Bot Command ActionButton 11 (Tofu)";
 _G["BINDING_NAME_CLICK UnBotCommandButtonFunc:LeftButton"] = "Bot Close Frame ActionButton";

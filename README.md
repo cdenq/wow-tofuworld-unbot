@@ -11,6 +11,21 @@ This plugin has been completely localized from Chinese to English, including:
 - Window titles and descriptions
 - Button labels and action descriptions
 
+## Tofu Worldview fork
+
+This fork (`cdenq/wow-tofuworld-unbot`, branch `tofu`) adds an 11th button group, **Tofu**, for the bot commands of the Tofu Worldview server's `mod-tofubots-adjustments` module. They work only on that server, and only for your own altbots, addclass bots, and grouped autonomous alts (random bots ignore them).
+
+| Button | Sends | To |
+|---|---|---|
+| Get On Target | `ride` | party chat; needs a target (a quest vehicle or click-to-ride NPC) |
+| Leave Vehicle | `leave vehicle` | party chat |
+| Use Quest Item on Target | `qitem` | party chat; needs a target |
+| Vehicle Spell 1 to 6 | `vcast 1` to `vcast 6` | party chat |
+| Sync Quests | `qsync` | party chat |
+| Dailies On/Off | `dailies` | whisper to the targeted death knight bot |
+
+Party chat reaches only your own subgroup in a raid. The Tofu group button has its own keybind (Key Bindings, UnBot Controller Bar, Bot Command ActionButton 11). Install: replace the `UnBot` folder in `Interface/AddOns` with this repo's `UnBot` folder; `YssBossLoot` is unchanged.
+
 ## Installation
 
 1. Place `UnBot` and `YssBossLoot` folders in your `Interface/AddOns/` directory

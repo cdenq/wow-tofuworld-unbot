@@ -2,7 +2,7 @@
 ..\FrameXML\UI.xsd">
 	<Frame name="UnBotFrame" movable="true" enableMouse="true" toplevel="true" frameStrata="LOW" virtual="false" hidden="false">
 		<TitleRegion setAllPoints="true"/>
-		<Size x="410" y="42"/>
+		<Size x="445" y="42"/>
 		<Anchors>
 			<Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT">
 				<Offset>
@@ -194,6 +194,19 @@
 					</OnLoad>
 				</Scripts>
 			</Button>
+			<Button name="UnBotCommandButton11" inherits="UnBotCommandButtonTemplate" parent="UnBotFrame">
+				<Anchors>
+					<Anchor point="TOPLEFT" relativePoint="TOPLEFT">
+						<Offset> <AbsDimension y="-5" x="355"/> </Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnLoad>
+						self.groupIndex = 11;
+						self.comIndex = 90;
+					</OnLoad>
+				</Scripts>
+			</Button>
 			<Button name="UnBotCommandButtonFunc" inherits="UnBotCommandButtonTemplate" parent="UnBotFrame">
 				<Anchors>
 					<Anchor point="TOPRIGHT" relativePoint="TOPRIGHT">
@@ -315,6 +328,16 @@
 		<Scripts>
 			<OnLoad>
 				self.groupIndex = 10;
+				self.lastButton = self;
+				self.nextSubButtonIndex = 1;
+				self:Hide();
+			</OnLoad>
+		</Scripts>
+	</Frame>
+	<Frame name="UnBotSubFrame11" enableMouse="true" inherits="UnBotSubFrameTemplate" parent="UnBotCommandButton11">
+		<Scripts>
+			<OnLoad>
+				self.groupIndex = 11;
 				self.lastButton = self;
 				self.nextSubButtonIndex = 1;
 				self:Hide();
