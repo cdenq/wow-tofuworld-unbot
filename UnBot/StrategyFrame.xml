@@ -2,7 +2,7 @@
 ..\FrameXML\UI.xsd">
   <Button name="StrategyOptionTemplate" virtual="true" inherits="UIPanelButtonTemplate">
 	<Size>
-	  <AbsDimension x="110" y="18" />
+	  <AbsDimension x="236" y="20" />
 	</Size>
 	<NormalTexture file="Interface\BUTTONS\UI-Listbox-Highlight2">
 	  <TexCoords left="0" right="1" top="0" bottom="1" />
@@ -15,11 +15,11 @@
 	</HighlightTexture>
 	<ButtonText name="$parentText">
 	  <FontHeight>
-		<AbsValue val="14" />
+		<AbsValue val="12" />
 	  </FontHeight>
 	</ButtonText>
-	<NormalFont style="GameFontNormal" />
-	<HighlightFont style="GameFontHighlight" />
+	<NormalFont style="GameFontNormalSmall" />
+	<HighlightFont style="GameFontHighlightSmall" />
 	<Scripts>
 		<OnLoad>
 			self.strategyFrame = nil;
@@ -49,7 +49,7 @@
   </Button>
   <Slider name="StrategyListFrameSlider" minValue="0" maxValue="100" defaultValue="0" valueStep="18" virtual="true">
 	<Size>
-	  <AbsDimension x="20" y="320" />
+	  <AbsDimension x="16" y="380" />
 	</Size>
 	<Backdrop bgFile="Interface\Buttons\UI-SliderBar-Background" edgeFile="Interface\Buttons\UI-SliderBar-Border" tile="true">
 	  <BackgroundInsets>
@@ -78,7 +78,7 @@
   </Slider>
 	<ScrollFrame name="StrategyListFrameTemplate" enableMouse="true" EnableMouseWheel="true" virtual="true" >
 		<Size>
-		  <AbsDimension x="140" y="320" />
+		  <AbsDimension x="270" y="380" />
 		</Size>
 		<Backdrop bgFile="Interface\Tooltips\UI-Tooltip-Background" edgeFile="Interface\Tooltips\UI-Tooltip-Border" tile="true">
 			<EdgeSize val="16"/>
@@ -105,7 +105,7 @@
   <Frame name="StrategyFrameTemplate" movable="true" enableMouse="true" virtual="true" toplevel="true" frameStrata="LOW" hidden="true">
 	<TitleRegion setAllPoints="true"/>
     <Size>
-      <AbsDimension x="340" y="400" />
+      <AbsDimension x="600" y="480" />
     </Size>
     <Anchors>
       <Anchor point="CENTER" relativeTo="UIParent" relativePoint="CENTER">
@@ -126,7 +126,7 @@
       <Layer>
         <Texture name="$parentTitleBorder" file="Interface\DialogFrame\UI-DialogBox-Header">
           <Size>
-            <AbsDimension x="280" y="60" />
+            <AbsDimension x="420" y="60" />
           </Size>
           <Anchors>
             <Anchor point="TOP">
