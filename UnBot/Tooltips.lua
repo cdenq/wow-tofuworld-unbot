@@ -455,7 +455,7 @@ UnBotTooltipHelp = {
 -- Tofu Worldview: mod-tofubots-adjustments commands
 [90] = "Puts bots on a vehicle or click-to-ride NPC. How to use: target the vehicle or NPC and click, and every bot in your party walks to it and gets on. Target one of your bots instead and click, and only that bot gets on the vehicle nearest to it. With nothing targeted, each bot gets on the vehicle nearest to itself (within 40 yards). Each bot whispers its vehicle's spells when it gets in.",
 [91] = "Gets bots out of their vehicles. Target one of your bots to get only that bot out; with nothing targeted (or a non-bot target) every bot in your party gets out.",
-[92] = "Bots use a quest item on your target. How to use: target the mob or NPC the quest item is for, then click: each bot picks the quest item in its bags that fits the target, walks into range, and uses it (it says 'Using <item> on <target>.'). Items aimed at the ground land at your target; items aimed at an object use the object nearest your target. To pick the item yourself, use Choose Quest Item.",
+[92] = "Bots use a quest item. How to use: target the mob or NPC the quest item is for and click, or just stand next to it with no target and click: with no target the bots look within 8 yards of you for what their quest items are for and all use the same one. Each bot picks the quest item in its bags that fits, walks into range, and uses it (it says 'Using <item> on <target>.'). Items aimed at the ground land at your target; items aimed at an object use the best-fitting object near your target. To pick the item yourself, use Choose Quest Item.",
 [93] = "Every bot of yours in a vehicle casts its vehicle's spell in slot 1 on your target. How to use: target the enemy and click. Use Repeat Vehicle Spells to see what slot 1 is. While you drive the same kind of vehicle, your bots copy your vehicle spells without this button.",
 [94] = "Every bot of yours in a vehicle casts its vehicle's spell in slot 2 on your target. How to use: target the enemy and click. Use Repeat Vehicle Spells to see what slot 2 is.",
 [95] = "Every bot of yours in a vehicle casts its vehicle's spell in slot 3 on your target. How to use: target the enemy and click. Use Repeat Vehicle Spells to see what slot 3 is.",
@@ -674,7 +674,7 @@ UnBotCommandType = {
 -- Tofu Worldview: mod-tofubots-adjustments commands
 [90] = 5,
 [91] = 5,
-[92] = 3,
+[92] = 4,
 [93] = 4,
 [94] = 4,
 [95] = 4,
