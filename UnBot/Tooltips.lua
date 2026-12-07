@@ -34,6 +34,7 @@ UnBotCommandOrder = {
 [101] = 91.1,
 [102] = 91.2,
 [103] = 21.3,
+[104] = 40.1,
 };
 
 UnBotCommandToGroups = {
@@ -141,6 +142,7 @@ UnBotCommandToGroups = {
 [101] = 11,
 [102] = 11,
 [103] = 8,
+[104] = 5,
 };
 
 UnBotIconFiles = {
@@ -248,6 +250,7 @@ UnBotIconFiles = {
 [101] = 3730,
 [102] = 413,
 [103] = 4437,
+[104] = 134,
 };
 
 UnBotTooltipTitle = {
@@ -290,13 +293,13 @@ UnBotTooltipTitle = {
 [36] = "Make Melee Bots Attack Target",
 [37] = "Make Ranged Bots Attack Target",
 [38] = "Bot Formation - Arrow",
-[39] = "Bot Formation - Defensive",
+[39] = "Bot Formation - Single File",
 [40] = "Bot Formation - Tight",
 [41] = "Bot Formation - Melee",
-[42] = "Bot Formation - Circle",
-[43] = "Bot Formation - Line",
-[44] = "Bot Formation - Queue",
-[45] = "Bot Formation - Scattered",
+[42] = "Bot Formation - Side by Side",
+[43] = "Bot Formation - Circle Target",
+[44] = "Bot Formation - Scattered (default)",
+[45] = "Bot Formation - Tanks Front",
 [46] = "View Party Bot Formation",
 [47] = "Party Stop Following",
 [48] = "Selected Bot Auto Target",
@@ -355,6 +358,7 @@ UnBotTooltipTitle = {
 [101] = "Repeat Vehicle Spells",
 [102] = "Vehicle Spells Window",
 [103] = "Choose Quest Item",
+[104] = "Bot Formation - Far",
 };
 
 UnBotTooltipHelp = {
@@ -396,15 +400,15 @@ UnBotTooltipHelp = {
 [35] = "Make healer bots in party attack selected target.",
 [36] = "Make melee bots in party attack selected target.",
 [37] = "Make ranged bots in party attack selected target.",
-[38] = "Make all bots form arrow formation: tank in front, melee next, ranged next, healers last.",
-[39] = "Make all bots gather closely around you.",
-[40] = "Make all bots stand around you in very tight default formation.",
-[41] = "Make all bots form melee combat formation.",
-[42] = "Make all bots form circle: tank and melee in center, ranged and healers around perimeter.",
-[43] = "Make all bots form square formation like ancient Roman battle formations.",
-[44] = "Make all bots follow you one by one in line formation.",
-[45] = "Make all bots follow you one by one in scattered formation.",
-[46] = "View current formation of all bots in party.",
+[38] = "Bots line up behind you in rows by role: tanks in front, then melee, then ranged, then healers last, about 4 yards between rows, turning as you turn (sends 'formation arrow'). The rows are set when you click, so click again after bots join or leave the party. Out of combat only: once a fight starts, each bot positions by its class. The shape forms when you stop moving; while you run, bots trail behind you.",
+[39] = "Bots follow you in single file, each bot following the one in front of it (sends 'formation queue'). Out of combat only: once a fight starts, each bot positions by its class. The shape forms when you stop moving; while you run, bots trail behind you.",
+[40] = "Bots stand in a tight ring right around you, 1.5 yards away (sends 'formation near'). Out of combat only: once a fight starts, each bot positions by its class. The shape forms when you stop moving; while you run, bots trail behind you.",
+[41] = "Bots simply follow behind you, the plain follow with no shape (sends 'formation melee'). Out of combat only: once a fight starts, each bot positions by its class. The shape forms when you stop moving; while you run, bots trail behind you.",
+[42] = "Bots stand side by side in a row through you, with you in the middle, 2 yards apart and up to 5 per row; the row turns as you turn (sends 'formation line'). Out of combat only: once a fight starts, each bot positions by its class. The shape forms when you stop moving; while you run, bots trail behind you.",
+[43] = "Bots stand in a circle around your current target, or around you with nothing targeted: melee 2 yards out, casters and healers farther back (sends 'formation circle'). Out of combat only: once a fight starts, each bot positions by its class. The shape forms when you stop moving; while you run, bots trail behind you.",
+[44] = "The default formation: bots stand loosely around you and shift a little every few seconds (sends 'formation chaos'). Out of combat only: once a fight starts, each bot positions by its class. The shape forms when you stop moving; while you run, bots trail behind you.",
+[45] = "Tank bots stand in a row in front of you and every other bot in a row behind you; the rows turn as you turn (sends 'formation shield'). Out of combat only: once a fight starts, each bot positions by its class. The shape forms when you stop moving; while you run, bots trail behind you.",
+[46] = "Each bot in your party says which formation it is using. Formations apply only out of combat and form when you stop moving.",
 [47] = "Party stops moving, stands still until combat, then resumes duties.",
 [48] = "Selected bot auto-selects targets. Attack command invalid for bots when in combat.",
 [49] = "Selected bot manual target selection. Attack command valid for bots when in combat.",
@@ -462,6 +466,7 @@ UnBotTooltipHelp = {
 [101] = "Bots whisper their vehicle's spells with slot numbers 1 to 6, as links you can hover to read. Target one of your bots to ask only that bot; with nothing targeted every bot in your party answers (bots not in a vehicle say so).",
 [102] = "Opens a window with one bot's vehicle spells as icons. How to use: target the bot and click. Then target the enemy and click a spell icon: that bot's vehicle casts it on your target. Click Refresh after the bot changes vehicle.",
 [103] = "Opens a window with one bot's usable quest items. How to use: target the bot and click. Then target the mob or NPC and click an item: that bot uses it on your target. Click Refresh after the bot's bags change.",
+[104] = "Bots stay where they are until you are more than about 20 yards away, then come back to about 20 yards from you, spread out (sends 'formation far'). Out of combat only: once a fight starts, each bot positions by its class. The shape forms when you stop moving; while you run, bots trail behind you.",
 };
 
 UnBotExecuteCommand = {
@@ -568,6 +573,7 @@ UnBotExecuteCommand = {
 [101] = "vcast ?",
 [102] = "vcast ",
 [103] = "qitem ",
+[104] = "formation far",--/p
 };
 
 --1 = No target required
@@ -679,4 +685,5 @@ UnBotCommandType = {
 [101] = 5,
 [102] = 2,
 [103] = 2,
+[104] = 4,
 };
